@@ -1,18 +1,10 @@
-Got it ✅ — here’s a clean and professional **README.md** version that only includes the **Detailed Description**, **Tech Stack**, and **How to Run the Project** sections in a clear GitHub-ready format:
 
----
-
-````markdown
-# 🚌 Bus Boarding Sequence Generator
+# Bus Boarding Sequence Generator
 
 An end-to-end web application designed to compute an **optimal passenger boarding order** for a single front-entry bus.  
 The goal is to minimize aisle congestion by boarding passengers with the farthest seats first.
 
----
 
-## 🧠 Detailed Description
-
-### 🎯 Problem Addressed
 In buses with a **single front entry**, boarding passengers randomly can cause congestion in the aisle — especially when passengers with front seats board before those with rear seats.  
 This project optimizes the boarding order by allowing passengers seated **farthest from the entrance** to board first, ensuring:
 - Faster boarding times  
@@ -165,18 +157,6 @@ The frontend is configured to send API requests to the backend at **[http://loca
 
 ---
 
-## 🧾 Summary
-
-This project seamlessly integrates **FastAPI** and **React** to solve a real-world optimization problem — minimizing aisle congestion during bus boarding.
-It’s lightweight, extensible, and easily deployable with separate backend and frontend modules.
-
-**Author:** Diptendu Jashu
-**License:** MIT
-**Version:** 1.0.0
-
-```
-
----
 
 Would you like me to make this README include **screenshots placeholders** (like “Frontend Preview” and “API Response Example”) for a more polished GitHub presentation version?
 ```
