@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --primary: 199 89% 48%;
+  --primary-foreground: 210 40% 98%;
+  --card: 222 47% 13%;
+  --card-foreground: 210 40% 98%;
+}
+
+/* Pure CSS waves (no SMIL). Two layers with parallax motion */
+.wave, .wave2 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 260px;
+  background-repeat: repeat-x;
+  opacity: 0.35;
+}
+
+/* SVG path as data URI to avoid extra files */
+.wave {
+  background-image: url("data:image/svg+xml;utf8,\
+  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'>\
+    <path fill='%2322d3ee' fill-opacity='0.35' d='M0,224L40,202.7C80,181,160,139,240,138.7C320,139,400,181,480,208C560,235,640,245,720,245.3C800,245,880,235,960,229.3C1040,224,1120,224,1200,224C1280,224,1360,224,1400,224L1440,224L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z'/>\
+  </svg>");
+  background-size: 1440px 260px;
+  animation: waveMove 18s linear infinite;
+}
+
+.wave2 {
+  background-image: url("data:image/svg+xml;utf8,\
+  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'>\
+    <path fill='%23a78bfa' fill-opacity='0.25' d='M0,288L48,261.3C96,235,192,181,288,176C384,171,480,213,576,229.3C672,245,768,235,864,224C960,213,1056,203,1152,197.3C1248,192,1344,192,1392,192L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'/>\
+  </svg>");
+  background-size: 1440px 260px;
+  animation: waveMove2 28s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes waveMove {
+  0% { background-position-x: 0; }
+  100% { background-position-x: -1440px; }
+}
+
+@keyframes waveMove2 {
+  0% { background-position-x: 0; }
+  100% { background-position-x: 1440px; }
+}
+
+html, body, #root { height: 100%; }
+
+/********************
+ Utility Components
+********************/
+.card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl shadow-xl;
+}
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md bg-sky-500 px-4 py-2 text-white font-medium shadow hover:bg-sky-400 transition;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-md border border-white/20 px-4 py-2 text-white/90 font-medium hover:bg-white/10 transition;
+}
+.label {
+  @apply block text-sm font-medium text-white/90 mb-2;
+}
+.input {
+  @apply block w-full rounded-md border border-white/15 bg-white/5 px-3 py-2 text-white placeholder-white/40 focus:border-sky-400 focus:outline-none;
+}
+.table th, .table td { @apply align-middle; }
+
+/* Animated gradient fallback background (works without Tailwind plugins) */
+.animated-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #0ea5e9, #7c3aed, #0ea5e9);
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease-in-out infinite;
+  opacity: 0.15;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
